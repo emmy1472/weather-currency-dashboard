@@ -80,3 +80,29 @@ export function describeWeather(code: number, isDay = true): { label: string; sk
   if (code <= 86) return { label: 'Snow showers', sky: 'snow' }
   return { label: 'Thunderstorm', sky: 'storm' }
 }
+
+/** Background gradient + whether the sky is light enough to need dark text. */
+export function skyTheme(sky: Sky, isDay: boolean): { gradient: string; darkInk: boolean } {
+  if (!isDay && sky !== 'storm') {
+    return { gradient: 'linear-gradient(170deg, #070b1f 0%, #15204a 50%, #34356b 100%)', darkInk: false }
+  }
+  switch (sky) {
+    case 'clear':
+      return { gradient: 'linear-gradient(170deg, #1660d0 0%, #4f9ff0 48%, #f7c98d 100%)', darkInk: false }
+    case 'partly':
+      return { gradient: 'linear-gradient(170deg, #2f6cc0 0%, #79a9de 50%, #d7e3ef 100%)', darkInk: false }
+    case 'cloud':
+      return { gradient: 'linear-gradient(170deg, #4b5b70 0%, #7f8d9f 55%, #b9c3cf 100%)', darkInk: false }
+    case 'fog':
+      return { gradient: 'linear-gradient(170deg, #a3adb8 0%, #c8ced5 55%, #e6e9ec 100%)', darkInk: true }
+    case 'drizzle':
+    case 'rain':
+      return { gradient: 'linear-gradient(170deg, #1d2f45 0%, #35506f 55%, #637e9c 100%)', darkInk: false }
+    case 'snow':
+      return { gradient: 'linear-gradient(170deg, #93acc7 0%, #cfdcea 55%, #f3f7fb 100%)', darkInk: true }
+    case 'storm':
+      return { gradient: 'linear-gradient(170deg, #12131f 0%, #2c2f4c 55%, #574a74 100%)', darkInk: false }
+    default:
+      return { gradient: 'linear-gradient(170deg, #070b1f 0%, #15204a 50%, #34356b 100%)', darkInk: false }
+  }
+}

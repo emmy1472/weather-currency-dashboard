@@ -1,81 +1,46 @@
 @import 'tailwindcss';
 
 /*
- * Design direction: "paper & ink".
- * Warm paper, near-black ink, a single vermilion signal colour.
- * Serif display type for headings, Geist for UI, Geist Mono for metadata.
- * Hairline rules instead of heavy fills; tight 4–6px radii.
+ * Design direction: atmospheric.
+ * The whole page is the sky: a full-bleed gradient picked from the live
+ * weather code and time of day, frosted-glass panels, thin oversized numerals.
  */
 @theme {
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
-  --font-display: 'Instrument Serif', Georgia, serif;
-
-  --color-paper: #f3f0e8;
-  --color-sheet: #fbfaf6;
-  --color-ink: #1b1915;
-  --color-ink-2: #4a463e;
-  --color-mute: #8a8477;
-  --color-rule: #dcd6c8;
-  --color-rule-2: #e8e3d7;
-  --color-signal: #2747c9;
-  --color-signal-soft: #dfe4fb;
-  --color-ok: #3d7a4f;
-  --color-warn: #b7791f;
-  --color-loss: #b4432c;
-
-  --radius-sm: 3px;
-  --radius-md: 5px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-paper: #131210;
-    --color-sheet: #1b1a17;
-    --color-ink: #ece7dc;
-    --color-ink-2: #c4bdb0;
-    --color-mute: #8d8679;
-    --color-rule: #2f2c27;
-    --color-rule-2: #262420;
-    --color-signal: #8299ff;
-    --color-signal-soft: #1a2142;
-    --color-ok: #6fb583;
-    --color-warn: #e0a84a;
-    --color-loss: #ff7a5c;
-  }
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
-  html {
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    font-feature-settings: 'ss01', 'cv11';
-  }
-  ::selection {
-    background: var(--color-signal);
-    color: var(--color-sheet);
-  }
-  :focus-visible {
-    outline: 2px solid var(--color-signal);
-    outline-offset: 2px;
-  }
+  html { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; background: #0f1b33; }
+  :focus-visible { outline: 2px solid rgb(255 255 255 / 0.9); outline-offset: 2px; }
 }
 
-/* Paper grain: a very faint noise so the background isn't flat. */
-.grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+.sky {
+  min-height: 100vh;
+  background: var(--sky);
+  background-attachment: fixed;
+  transition: background 1.2s ease;
 }
 
-@keyframes rise {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: none; }
+/* Soft drifting light so the sky isn't static */
+.sky::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  background: radial-gradient(40% 35% at 75% 15%, rgb(255 255 255 / 0.22), transparent 70%);
+  animation: drift 24s ease-in-out infinite alternate;
+  pointer-events: none;
 }
-.rise { animation: rise 0.22s ease-out both; }
+@keyframes drift { to { transform: translate(-8%, 6%); } }
 
-@keyframes panel-in {
-  from { transform: translateX(16px); opacity: 0; }
-  to { transform: none; opacity: 1; }
+.glass {
+  background: rgb(255 255 255 / 0.13);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
-.panel-in { animation: panel-in 0.2s ease-out both; }
+.dark-ink .glass { background: rgb(255 255 255 / 0.4); border-color: rgb(255 255 255 / 0.6); }
+
+.fade-in { animation: fade 0.6s ease both; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+select option { color: #111; }
