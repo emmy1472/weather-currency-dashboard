@@ -65,16 +65,18 @@ export async function getRates(base: string): Promise<Rates> {
   return { base: data.base_code, updated: data.time_last_update_utc, rates: data.rates }
 }
 
-/** WMO weather codes → label + emoji. */
-export function describeWeather(code: number, isDay = true): { label: string; icon: string } {
-  if (code === 0) return { label: 'Clear sky', icon: isDay ? '☀️' : '🌙' }
-  if (code <= 2) return { label: 'Partly cloudy', icon: isDay ? '⛅' : '☁️' }
-  if (code === 3) return { label: 'Overcast', icon: '☁️' }
-  if (code <= 48) return { label: 'Fog', icon: '🌫️' }
-  if (code <= 57) return { label: 'Drizzle', icon: '🌦️' }
-  if (code <= 67) return { label: 'Rain', icon: '🌧️' }
-  if (code <= 77) return { label: 'Snow', icon: '❄️' }
-  if (code <= 82) return { label: 'Rain showers', icon: '🌦️' }
-  if (code <= 86) return { label: 'Snow showers', icon: '🌨️' }
-  return { label: 'Thunderstorm', icon: '⛈️' }
+export type Sky = 'clear' | 'clear-night' | 'partly' | 'cloud' | 'fog' | 'drizzle' | 'rain' | 'snow' | 'storm'
+
+/** WMO weather codes → label + icon key. */
+export function describeWeather(code: number, isDay = true): { label: string; sky: Sky } {
+  if (code === 0) return { label: 'Clear sky', sky: isDay ? 'clear' : 'clear-night' }
+  if (code <= 2) return { label: 'Partly cloudy', sky: 'partly' }
+  if (code === 3) return { label: 'Overcast', sky: 'cloud' }
+  if (code <= 48) return { label: 'Fog', sky: 'fog' }
+  if (code <= 57) return { label: 'Drizzle', sky: 'drizzle' }
+  if (code <= 67) return { label: 'Rain', sky: 'rain' }
+  if (code <= 77) return { label: 'Snow', sky: 'snow' }
+  if (code <= 82) return { label: 'Rain showers', sky: 'rain' }
+  if (code <= 86) return { label: 'Snow showers', sky: 'snow' }
+  return { label: 'Thunderstorm', sky: 'storm' }
 }
